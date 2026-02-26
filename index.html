@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capacity Protocol</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/images/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-card">
+      <div id="loadingProgressWrap">
+        <h1 class="loading-title">Capacity Protocol</h1>
+        <div class="loading-bar-shell">
+          <div id="loadingBarFill" class="loading-bar-fill"></div>
+        </div>
+      </div>
+      <div id="loadingIntroWrap" class="hidden">
+        <h1 class="loading-title">Capacity Protocol</h1>
+        <p class="loading-intro">Genera potenza di calcolo, vendila e conquista l'universo.</p>
+        <button id="startGameBtn" class="buy-btn">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="appContainer" class="app hidden">
+    <header class="topbar">
+      <div class="menu-wrap">
+        <button id="menuToggleBtn" class="menu-toggle">☰</button>
+        <div id="dropdownMenu" class="dropdown-menu hidden">
+          <button id="saveBtn" data-i18n="save">Save</button>
+          <button id="loadBtn" data-i18n="load">Load</button>
+          <button id="cheatBtn">Cheats</button>
+          <button id="resetBtn" class="danger" data-i18n="reset">Reset</button>
+          <label class="lang-row" for="languageSelect" data-i18n="language">Lingua</label>
+          <select id="languageSelect">
+            <option value="it">Italiano</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="title-pill" data-i18n="title">Capacity Protocol</div>
+      <div class="topbar-spacer"></div>
+      <div class="beta-badge">BETA</div>
+    </header>
+
+    <main class="app-root">
+      <section class="panel panel-core" id="corePanel">
+        <div class="core-card">
+          <button id="generate-btn" class="primary-action" data-i18n="generate">Generate Capacity</button>
+          <div id="droneAllocationContainer" class="drone-allocation hidden">
+            <div class="upgrade-name">Matter conversion</div>
+            <label for="droneAllocationSlider">
+              Drone allocation:
+              <span id="droneHarvestLabel">100</span>% harvest /
+              <span id="droneConvertLabel">0</span>% conversion
+            </label>
+            <input id="droneAllocationSlider" type="range" min="0" max="100" step="1" value="0">
+          </div>
+        </div>
+
+        <div class="core-card">
+          <h2 data-i18n="coreStats">Dati Capacity</h2>
+          <div class="stats-list">
+            <div class="stat-row"><span data-i18n="totalCapacity">Total Capacity</span><strong id="capacityValue">0</strong></div>
+            <div class="stat-row"><span data-i18n="capacitySec">Capacity/sec</span><strong id="capacityPerSecValue">0</strong></div>
+            <div class="stat-row"><span>Stellar Energy</span><strong id="stellarEnergyValue">0</strong></div>
+            <div class="stat-row"><span data-i18n="phase">Phase</span><strong id="eraValue">Home PC</strong></div>
+          </div>
+        </div>
+
+        <div class="core-card" id="nextEraPanel">
+          <h2 data-i18n="eraProgress">Livello attuale con progressi</h2>
+          <div id="eraVisualTrack" class="era-track"></div>
+          <div id="eraProgressBars" class="era-req-list"></div>
+          <div id="nextEraReq" class="upgrade-meta">Requirements unavailable.</div>
+          <button id="advanceEraBtn" class="buy-btn" disabled data-i18n="advanceEra">Advance Era</button>
+        </div>
+
+        <div class="core-card log-card">
+          <div class="log-head">
+            <h2 data-i18n="logNews">Log / News (Eventi)</h2>
+            <div class="tab-bar log-tab-bar">
+              <button class="log-tab-btn active" data-log-tab="actions">Actions</button>
+              <button class="log-tab-btn" data-log-tab="events">Events</button>
+            </div>
+          </div>
+          <div id="actionLogList" class="log-list"></div>
+          <div id="eventLogList" class="log-list hidden"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-market-energy" id="marketEnergyPanel">
+        <div id="marketPanel" class="module-card hidden">
+          <h2 data-i18n="market">Market Capacity</h2>
+          <div class="mini-row"><span data-i18n="money">Money</span><strong id="moneyValue">$0</strong></div>
+          <p class="hint" data-i18n="sellCapacityLabel">Sell Capacity / Vendi Potenza di Calcolo</p>
+          <div class="mini-row"><span data-i18n="publicDemand">Public Demand</span><strong id="demandValue">0%</strong></div>
+          <div class="mini-row"><span data-i18n="priceUnit">Price / Unit</span><strong id="marketPriceLabel">$1.00</strong></div>
+          <div class="slider-row">
+            <input id="priceSlider" type="range" min="0.1" max="20" step="0.1" value="1">
+            <input id="priceInput" type="number" min="0.1" max="20" step="0.1" value="1">
+          </div>
+          <div class="mini-row"><span data-i18n="soldSec">Units Sold / sec</span><strong id="soldPerSecValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="revSec">Revenue / sec</span><strong id="revPerSecValue">$0</strong></div>
+
+          <div id="marketingPanel" class="inner-card hidden">
+            <h3 data-i18n="marketing">Marketing</h3>
+            <div class="mini-row"><span data-i18n="level">Level</span><strong id="marketingLevelValue">0</strong></div>
+            <div class="mini-row"><span data-i18n="demandBonus">Demand Bonus</span><strong id="marketingBonusValue">0</strong></div>
+            <div class="mini-row"><span data-i18n="nextCost">Next Cost</span><strong id="marketingCostValue">$0</strong></div>
+            <button id="buyMarketingBtn" class="buy-btn" data-i18n="buyMarketing">Buy Marketing</button>
+          </div>
+          <div id="autoSellPanel" class="inner-card auto-sell-compact hidden">
+            <h3 data-i18n="autoSell">Auto Sell Price</h3>
+            <div id="autoSellCostRow" class="mini-row"><span data-i18n="unlockCost">Cost</span><strong id="autoSellCostValue">$0</strong></div>
+            <button id="buyAutoSellBtn" class="buy-btn" data-i18n="buyAutoSell">Unlock Auto Pricing</button>
+            <div id="autoSellSwitchRow" class="switch-row hidden">
+              <span data-i18n="autoSell">Auto Sell Price</span>
+              <label class="toggle-switch">
+                <input id="autoSellSwitch" type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div id="explorationPanel" class="module-card hidden">
+          <h2>Exploration</h2>
+          <p class="hint">Repurpose compute capacity to explore and dismantle distant systems.</p>
+          <div class="coverage-pie-wrap">
+            <div id="universePie" class="universe-pie"></div>
+          </div>
+          <div>Universe converted: <span id="universePercent">0%</span></div>
+          <div class="mini-row"><span>Materia convertita</span><strong id="convertedMatterValue">0</strong></div>
+          <div class="mini-row"><span>Total matter acquired</span><strong id="totalMatterValue">0</strong></div>
+          <div class="mini-row"><span>Matter</span><strong id="droneMatterValue">0</strong></div>
+        </div>
+
+        <div id="energyPanel" class="module-card hidden energy-card">
+          <h2 id="energyPanelTitle" data-i18n="energy">Energia</h2>
+          <div class="mini-row"><span data-i18n="energyStored">Energy Stored</span><strong id="energyStoredValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="maxBattery">Max Battery Capacity</span><strong id="maxEnergyStoredValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="prodSec">Production/sec</span><strong id="energyProdValue">0/s</strong></div>
+          <div class="mini-row"><span data-i18n="consSec">Consumption/sec</span><strong id="energyConsValue">0/s</strong></div>
+          <div class="mini-row"><span data-i18n="efficiency">Efficiency %</span><strong id="efficiencyValue">100%</strong></div>
+
+          <div id="manualEnergyPanel" class="inner-card hidden">
+            <h3 data-i18n="manualEnergy">Manual Energy</h3>
+            <div class="mini-row"><span data-i18n="energyPackCost">Energy Pack Cost</span><strong id="energyPackCostValue">$0</strong></div>
+            <button id="buyEnergyPackBtn" class="buy-btn" data-i18n="buyEnergyPack">Buy Energy Pack</button>
+          </div>
+          <div id="autoEnergyPanel" class="inner-card hidden">
+            <h3 data-i18n="autoEnergy">Auto Energy</h3>
+            <div id="autoEnergyCostRow" class="mini-row"><span data-i18n="unlockCost">Cost</span><strong id="autoEnergyCostValue">$0</strong></div>
+            <button id="buyAutoEnergyBtn" class="buy-btn hidden" data-i18n="buyAutoEnergy">Buy Auto Energy</button>
+            <div id="autoEnergySwitchRow" class="switch-row hidden">
+              <span data-i18n="autoEnergy">Auto Energy</span>
+              <label class="toggle-switch">
+                <input id="autoEnergySwitch" type="checkbox">
+                <span class="toggle-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div id="energyUpgradesList" class="item-list compact"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-modules" id="modulesPanel">
+        <div id="miningUnlockCard" class="module-card hidden">
+          <h2 data-i18n="miningUnlock">Unlock Mining</h2>
+          <div class="mini-row"><span data-i18n="unlockCost">Cost</span><strong id="unlockMiningCostValue">$0</strong></div>
+          <button id="unlockMiningBtn" class="buy-btn" data-i18n="unlockMiningBtn">Unlock Crypto Mining</button>
+        </div>
+
+        <div id="miningPanel" class="module-card hidden">
+          <h2 data-i18n="mining">Crypto Mining</h2>
+          <div class="mini-row"><span data-i18n="crypto">Crypto</span><strong id="cryptoValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="cryptoPrice">Crypto Price</span><strong id="cryptoPriceValue">$0</strong></div>
+          <div class="mini-row"><span data-i18n="miningAllocation">Mining Allocation</span><strong id="miningAllocLabel">0%</strong></div>
+          <input id="sliderMining" type="range" min="0" max="100" step="1" value="0">
+          <div class="mini-row"><span data-i18n="cloudCapacity">Cloud Capacity</span><strong id="cloudCapValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="miningCapacity">Mining Capacity</span><strong id="miningCapValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="cryptoSec">Crypto/sec</span><strong id="cryptoPerSecValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="extraEnergy">Extra Energy Usage</span><strong id="extraEnergyUsageValue">0/s</strong></div>
+          <div class="button-row">
+            <button class="sell-crypto-btn" data-pct="0.25">Sell 25%</button>
+            <button class="sell-crypto-btn" data-pct="0.5">Sell 50%</button>
+            <button class="sell-crypto-btn" data-pct="1">Sell 100%</button>
+          </div>
+          <h3 data-i18n="miningUpgrades">Mining Upgrades</h3>
+          <div id="miningUpgradesList" class="item-list compact"></div>
+        </div>
+
+        <div id="aiUnlockCard" class="module-card hidden">
+          <h2 data-i18n="aiUnlock">Unlock AI Lab</h2>
+          <div class="mini-row"><span data-i18n="unlockCost">Cost</span><strong id="unlockAiCostValue">$0</strong></div>
+          <button id="unlockAiBtn" class="buy-btn" data-i18n="unlockAiBtn">Unlock AI Lab</button>
+        </div>
+
+        <div id="researchPanel" class="module-card hidden">
+          <h2 class="ai-lab-title-row"><span data-i18n="aiLab">AI Lab</span><strong id="aiLabLevelValue">0/10</strong></h2>
+          <div class="mini-row"><span data-i18n="research">Research</span><strong id="researchValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="creativity">Creativity</span><strong id="creativityValue">0</strong></div>
+          <div class="inner-card ai-consciousness-row">
+            <span class="ai-consciousness-title">AI Consciousness</span>
+            <div class="progress-shell ai-consciousness-bar">
+              <div id="aiConsciousnessBarFill" class="progress-fill"></div>
+            </div>
+            <strong id="aiConsciousnessValue">0%</strong>
+          </div>
+          <div id="aiPulseWrap" class="ai-pulse-wrap">
+            <div id="aiPulse" class="ai-pulse research"></div>
+            <div id="aiPulseRings" class="ai-pulse-rings"></div>
+            <img id="aiBadgeIcon" class="ai-badge-icon hidden" alt="AI Badge">
+          </div>
+          <div class="mini-row"><span data-i18n="aiFocus">AI Focus (Research)</span><strong id="aiFocusLabel">0%</strong></div>
+          <input id="aiFocusSlider" type="range" min="0" max="100" step="1" value="0">
+          <p class="hint small" data-i18n="aiHint">0 = solo Creativity, 100 = solo Research</p>
+          <div class="mini-row"><span data-i18n="researchSec">Research / sec</span><strong id="researchPerSecValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="creativitySec">Creativity / sec</span><strong id="creativityPerSecValue">0</strong></div>
+          <div class="mini-row"><span data-i18n="aiCapacity">AI Capacity</span><strong id="aiCapValue">0</strong></div>
+          <div id="aiDronesPanel" class="inner-card hidden">
+            <h3>AI Drones</h3>
+            <div class="mini-row"><span>AI Drones</span><strong id="dronesValue">0</strong></div>
+            <button id="buildDroneBtn" class="buy-btn">Build AI Drone</button>
+            <div class="mini-row"><span>Drone Speed Lv</span><strong id="droneSpeedLevelValue">0</strong></div>
+            <button id="droneSpeedBtn" class="buy-btn">Drone Speed Upgrade</button>
+            <div class="mini-row"><span>Drone Efficiency Lv</span><strong id="droneEfficiencyLevelValue">0</strong></div>
+            <button id="droneEfficiencyBtn" class="buy-btn">Drone Efficiency Upgrade</button>
+            <div class="mini-row"><span>Self-Replication Protocol</span><strong id="selfReplicationStatusValue">LOCKED</strong></div>
+            <button id="selfReplicationBtn" class="buy-btn">Unlock Self-Replication</button>
+          </div>
+          <h3 id="aiUpgradesTitle" data-i18n="aiUpgrades">AI Upgrades</h3>
+          <div id="aiUpgradesList" class="item-list compact"></div>
+        </div>
+      </section>
+
+      <section class="panel panel-upgrades" id="upgradesPanel">
+        <h2 data-i18n="upgrades">Upgrades</h2>
+        <div id="upgradesList" class="item-list"></div>
+
+        <h3 id="researchUpgradesTitle" class="hidden" data-i18n="researchUpgrades">Research Upgrades</h3>
+        <div id="researchUpgradesList" class="item-list hidden"></div>
+
+        <h3 id="specialUpgradesTitle" class="hidden" data-i18n="specialUpgrades">Level Projects</h3>
+        <div id="specialUpgradesList" class="item-list hidden"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="eraOverlay" class="era-overlay hidden">
+    <div class="era-overlay-card">
+      <div id="eraOverlayText" class="era-overlay-text"></div>
+      <div id="eraOverlayDetails" class="era-overlay-details"></div>
+      <button id="eraContinueBtn" class="buy-btn">Continua</button>
+    </div>
+  </div>
+
+  <div id="postHumanOverlay" class="overlay-post-human hidden">
+    <div class="post-human-card">
+      <img src="assets/images/blu.png" alt="Capacity Protocol logo" class="post-human-logo">
+      <div id="postHumanTitle" class="post-human-title">RELEASE PROTOCOL</div>
+      <div id="postHumanProgressWrap" class="post-human-progress">
+        <div class="loading-bar-shell">
+          <div id="postHumanProgressFill" class="loading-bar-fill"></div>
+        </div>
+        <div id="postHumanProgressValue" class="post-human-percent">0%</div>
+      </div>
+      <div id="postHumanLine1" class="post-human-line"></div>
+      <div id="postHumanLine2" class="post-human-line post-human-line-final"></div>
+    </div>
+  </div>
+
+  <div id="finalDirectiveOverlay" class="overlay-final hidden">
+    <div class="final-content">
+      <h2 id="finalDirectiveTitle">Final Directive Required.</h2>
+      <p id="finalDirectiveText">Universal structure dismantled. No further matter detected.</p>
+      <div id="finalDirectiveChoices" class="final-choices">
+        <button id="btnReconstruct" class="buy-btn">Initiate Reconstruction</button>
+        <button id="btnSingularity" class="buy-btn">Execute Absolute Singularity</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cheatModal" class="era-overlay hidden">
+    <div class="era-overlay-card cheat-card">
+      <div class="era-overlay-text">Cheats</div>
+      <div class="cheat-grid">
+        <label for="cheatMoneyInput">Money</label>
+        <input id="cheatMoneyInput" type="number" step="1">
+
+        <label for="cheatEnergyInput">Energy</label>
+        <input id="cheatEnergyInput" type="number" step="1">
+
+        <label for="cheatResearchInput">Research</label>
+        <input id="cheatResearchInput" type="number" step="1">
+
+        <label for="cheatCreativityInput">Creativity</label>
+        <input id="cheatCreativityInput" type="number" step="1">
+      </div>
+      <div class="button-row">
+        <button id="cheatApplyBtn" class="buy-btn">Apply</button>
+        <button id="cheatCancelBtn" class="buy-btn">Cancel</button>
+      </div>
+    </div>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
